@@ -1,0 +1,25 @@
+node_modules/
+target/
+dist/
+*.sqlite*
+captures/
+backups/
+.env*
+.DS_Store
+
+.build*/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+
+# Local workspace notes, private reports and user clips
+/AGENTS.md
+/docs/CALIBRATOR.md
+/docs/ROADMAP.md
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.zip
+*.app/
+ALFRED-*.json

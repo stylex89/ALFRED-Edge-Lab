@@ -1,0 +1,10 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { recommendDeadzone } from '../core/deadzone.mjs';
+const repeat = (n,p) => Array.from({length:n},()=>p.slice());
+test('stable neutral, conservative round-up',()=>assert.equal(recommendDeadzone(repeat(100,[0,0]),repeat(8,[0,0])).candidatePercent,1));
+test('release displacement dominates',()=>assert.equal(recommendDeadzone(repeat(100,[0.001,0]),repeat(8,[0.03,0])).candidatePercent,4));
+test('rejects insufficient data',()=>assert.throws(()=>recommendDeadzone([],[]),RangeError));
+test('rejects invalid coordinates',()=>assert.throws(()=>recommendDeadzone(repeat(100,[NaN,0]),repeat(8,[0,0])),TypeError));
+test('flags extreme offset instead of recommending unsafe range',()=>assert.equal(recommendDeadzone(repeat(100,[0.3,0]),repeat(8,[0,0])).candidatePercent,null));
+test('rejects invalid options',()=>assert.throws(()=>recommendDeadzone(repeat(100,[0,0]),repeat(8,[0,0]),{percentile:0}),RangeError));
